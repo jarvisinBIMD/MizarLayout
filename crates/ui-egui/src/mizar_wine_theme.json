@@ -1,0 +1,93 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "mizar.wine",
+  "name": "Mizar Wine",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#be123c",
+    "neutral": "#141923",
+    "status": {
+      "bad": "#f43f5e",
+      "good": "#2dd4bf",
+      "info": "#38bdf8",
+      "warn": "#f59e0b"
+    }
+  },
+  "shape": null,
+  "light": {
+    "accent.solid": "#9f1239",
+    "line.border": "#d5d9e2",
+    "line.focus": "#be123c",
+    "state.selected": "#fce7ee",
+    "surface.background": "#eceef2",
+    "surface.panel": "#ffffff",
+    "surface.raised": "#ffffff",
+    "text.muted": "#4e5668",
+    "text.normal": "#111318",
+    "text.on_accent": "#ffffff"
+  },
+  "dark": {
+    "accent.solid": "#be123c",
+    "line.border": "#293245",
+    "line.focus": "#e11d48",
+    "state.selected": "#451426",
+    "surface.background": "#0e1118",
+    "surface.panel": "#141923",
+    "surface.raised": "#1b2230",
+    "text.muted": "#a8b0c2",
+    "text.normal": "#f1f0e8",
+    "text.on_accent": "#ffffff"
+  },
+  "apps": {
+    "designcraft": {
+      "light": {
+        "accent.soft": "#fde8ee",
+        "accent.solid": "#9f1239",
+        "accent.text": "#881337",
+        "line.border": "#d5d9e2",
+        "line.divider": "#e4e7ee",
+        "state.hover": "#f0f2f6",
+        "state.pressed": "#e3e6ee",
+        "state.selected": "#fce7ee",
+        "surface.background": "#e6e8ee",
+        "surface.canvas": "#eceef2",
+        "surface.chrome": "#f8f9fb",
+        "surface.panel": "#ffffff",
+        "surface.raised": "#ffffff",
+        "surface.sunken": "#f3f4f8",
+        "text.faint": "#6b7487",
+        "text.muted": "#4e5668",
+        "text.normal": "#111318",
+        "text.on_accent": "#ffffff"
+      },
+      "dark": {
+        "accent.soft": "#3f1222",
+        "accent.solid": "#be123c",
+        "accent.text": "#fb7185",
+        "line.border": "#293245",
+        "line.divider": "#202838",
+        "state.hover": "#232b3b",
+        "state.pressed": "#2d374a",
+        "state.selected": "#451426",
+        "surface.background": "#0e1118",
+        "surface.canvas": "#0b0e14",
+        "surface.chrome": "#141923",
+        "surface.panel": "#141923",
+        "surface.raised": "#1b2230",
+        "surface.sunken": "#121620",
+        "text.faint": "#7c869b",
+        "text.muted": "#a8b0c2",
+        "text.normal": "#f1f0e8",
+        "text.on_accent": "#ffffff"
+      },
+      "high_contrast": {
+        "dark": {
+          "surface.raised": "#232b3b"
+        }
+      }
+    }
+  }
+}

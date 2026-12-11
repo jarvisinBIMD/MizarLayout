@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.0 64.0">
+  <title>MIZAR — Wordmark (Light)</title>
+  <g transform="translate(12.0, 10.0)">
+    <g transform="translate(0.0, 0)"><path d="M 0 44 V 0 H 18 L 38 24 L 58 0 H 76 V 44 H 59 V 18 L 38 41 L 17 18 V 44 Z" fill="#111318"/></g>
+    <g transform="translate(82.0, 0)"><path d="M 0 0 H 18 V 44 H 0 Z" fill="#111318"/></g>
+    <g transform="translate(106.0, 0)"><path d="M 0 0 H 68 V 11 L 24 33 H 68 V 44 H 0 V 33 L 44 11 H 0 Z" fill="#111318"/></g>
+    <g transform="translate(180.0, 0)"><path d="M 28 0 H 46 L 74 44 H 55 L 49 34 H 25 L 19 44 H 0 Z M 37 12 L 29 25 H 45 Z" fill="#111318" fill-rule="evenodd"/></g>
+    <g transform="translate(260.0, 0)"><path d="M 0 44 V 0 H 50 C 66 0 71 7 71 15.5 C 71 22.5 66.5 27.5 57 29.5 L 72 44 H 52 L 38 30 H 17 V 44 Z M 17 11 V 20 H 47 C 52 20 54.5 18.2 54.5 15.5 C 54.5 12.8 52 11 47 11 Z" fill="#111318" fill-rule="evenodd"/></g>
+  </g>
+</svg>

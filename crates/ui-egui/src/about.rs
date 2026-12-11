@@ -8,8 +8,8 @@ use serde_json::json;
 
 use crate::DesignApp;
 
-/// ArtCraft brand blue (from `docs/brand/artcraft-mark.svg`).
-pub const BRAND: Color32 = Color32::from_rgb(0x4e, 0x7b, 0xfb);
+/// Antares / Mizar Wine brand accent.
+pub const BRAND: Color32 = Color32::from_rgb(0xbe, 0x12, 0x3c);
 /// Discord's brand colour, used for the "Join our Discord" buttons (colour only; no Discord artwork).
 pub const DISCORD: Color32 = Color32::from_rgb(0x58, 0x65, 0xf2);
 
@@ -87,10 +87,10 @@ mod framework {
     use super::{ABOUT_TABS, BRAND, DesignApp, SIBLINGS, json, links, paint_chat_icon, paint_mark_in};
     use craft_ui_panels::dialog::Dialog as FrameworkDialog;
     use craft_ui_panels::sections::{DialogRole, FooterButton};
-    use craft_ui_widgets::buttons::{Button, Link};
+    use craft_ui_widgets::buttons::Button;
     use craft_ui_widgets::choice::Segmented;
     use craft_ui_widgets::contract::{Bind, Entry, LeastWidth, Politeness, Props as _, Show as _, ShowContainer as _, Sizing, announce};
-    use craft_ui_widgets::display::{Divider, Picture, PictureSize, Shade, Text};
+    use craft_ui_widgets::display::{Picture, PictureSize, Shade, Text};
     use craft_ui_widgets::layout_components::{Row, Stack};
     use craft_ui_widgets::list::{ThumbAspect, ThumbSize};
     use craft_ui_widgets::primitives::{IconSpec, Span};
@@ -136,7 +136,7 @@ mod framework {
         let tab = app.ui.about_tab;
         let mut next_tab = tab;
         let shown = egui::Area::new(egui::Id::unique("about_framework_host")).order(egui::Order::Foreground).show(ctx, |ui| {
-            FrameworkDialog::new(tr("About DesignCraft"))
+            FrameworkDialog::new(tr("About MIZAR LAYOUT"))
                 .id_salt("about_dialog")
                 .opened(Bind::bound(&mut opened))
                 .backdrop(Backdrop::None)
@@ -151,7 +151,7 @@ mod framework {
                 .show(ui, |ui, _| {
                     Stack::new().id_salt("about").fill_width().show(ui, |ui, _| {
                         let entries: Vec<Entry<String>> = ABOUT_TABS.iter().enumerate().map(|(i, l)| Entry::new(i.to_string(), tr(l))).collect();
-                        let out = Segmented::new(tr("About DesignCraft"), Bind::given(tab.to_string()), &entries).id_salt("about_tabs").show(ui);
+                        let out = Segmented::new(tr("About MIZAR LAYOUT"), Bind::given(tab.to_string()), &entries).id_salt("about_tabs").show(ui);
                         if let Some(picked) = out.events.committed().and_then(|v| v.parse::<u8>().ok()) {
                             next_tab = picked;
                         }
@@ -176,14 +176,16 @@ mod framework {
 
     fn about_page(ui: &mut egui::Ui, lang: &str, open: &mut Option<&'static str>, urls: &mut Vec<String>) {
         let tr = |s: &str| crate::i18n::tr(lang, s).to_string();
-        Picture::painter("", ThumbAspect::SQUARE, move |cx, rect| paint_mark_in(cx.painter.ctx(), &cx.painter, rect, BRAND))
+        const MIZAR_MARK: &[u8] = include_bytes!("../../../assets/mizar/mizar-mark.svg");
+        let _ = (paint_mark_in, BRAND, ThumbAspect::SQUARE);
+        Picture::svg("MIZAR LAYOUT".to_string(), MIZAR_MARK)
             .id_salt("about_mark")
             .extent(PictureSize::Thumb(ThumbSize::Large))
             .show(ui);
         // The channel's own name and version: DesignCraft (stable) or DesignCraft Nightly.
         let channel = crate::channel::current();
         let app_name = match channel {
-            crate::channel::Channel::Stable => tr("DesignCraft"),
+            crate::channel::Channel::Stable => tr("MIZAR LAYOUT"),
             crate::channel::Channel::NightlyV1 => channel.name().to_string(),
         };
         Text::new(app_name).role(TypeRole::Title).sizing(Sizing::FillWidth).show(ui);
@@ -200,34 +202,9 @@ mod framework {
             let short = commit.get(..12).unwrap_or(commit);
             Text::new(format!("nightly-v1 · {short}")).role(TypeRole::Caption).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
         }
-        Text::new(tr("Page layout for print and screen — fast, open and scriptable.")).sizing(Sizing::FillWidth).show(ui);
-        Text::new(tr("Part of the ArtCraft suite of open creative tools.")).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
-        if discord_button(ui, tr("Join the ArtCraft Discord"), "about_discord") {
-            *open = Some("discord");
-        }
-        Text::new(tr("discord.gg/artcraft — help, feedback and show-and-tell"))
-            .role(TypeRole::Caption)
-            .shade(Shade::Muted)
-            .sizing(Sizing::FillWidth)
-            .show(ui);
-        Row::new().id_salt("about_links").wrap(true).show(ui, |ui, _| {
-            for (text, key) in [("DesignCraft page", "appPage"), ("GitHub", "github"), ("getartcraft.com", "website"), ("Report an issue", "issues")]
-            {
-                if Link::new(tr(text)).url(links::get(key).unwrap_or_default().to_string()).id_salt(key).show(ui).clicked() {
-                    *open = Some(key);
-                }
-            }
-        });
-        Divider::horizontal().show(ui);
-        Text::new(tr("More ArtCraft apps")).role(TypeRole::BodyStrong).sizing(Sizing::FillWidth).show(ui);
-        Row::new().id_salt("about_siblings").wrap(true).show(ui, |ui, _| {
-            for (slug, name, what) in SIBLINGS {
-                let url = format!("{}/apps/{slug}", links::WEBSITE);
-                if Button::new((*name).to_owned()).id_salt(("about_sibling", *slug)).tooltip(format!("{} — {url}", tr(what))).show(ui).clicked() {
-                    urls.push(url);
-                }
-            }
-        });
+        Text::new(tr("Fast, local, scriptable page layout studio — part of the ANTARES ecosystem.")).sizing(Sizing::FillWidth).show(ui);
+        Text::new(tr("Built on DesignCraft (MIT OR Apache-2.0) · Fonts: Plus Jakarta Sans, JetBrains Mono.")).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
+        let _ = (open, urls, SIBLINGS, links::WEBSITE);
         Text::new(tr("Open source. No telemetry.")).role(TypeRole::Caption).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
     }
 }

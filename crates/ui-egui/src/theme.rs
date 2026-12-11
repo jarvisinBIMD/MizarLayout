@@ -7,8 +7,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Brightness {
-    Dark,
     #[default]
+    Dark,
     MediumDark,
     MediumLight,
     Light,
@@ -100,44 +100,45 @@ fn hex(s: u32) -> Color32 {
 
 impl Tokens {
     pub fn for_brightness(b: Brightness) -> Self {
+        // Antares Dark Glass (Mizar Wine) palette — matches OrionPDF.
         let dark = Tokens {
             dark: true,
-            app_bar: hex(0x262626),
-            panel: hex(0x323232),
-            panel_darker: hex(0x282828),
-            input: hex(0x1f1f1f),
-            input_border: hex(0x4a4a4a),
-            divider: hex(0x1e1e1e),
-            text: hex(0xd8d8d8),
-            text_strong: hex(0xf2f2f2),
-            text_dim: hex(0xa3a3a3),
-            text_disabled: hex(0x6a6a6a),
-            icon: hex(0xc8c8c8),
-            hover: hex(0x424242),
-            tool_active: hex(0x1b1b1b),
-            accent: hex(0x378ef0),
-            accent_strong: hex(0x1473e6),
-            row_selected: hex(0x2d4f7c),
-            pasteboard: hex(0x232323),
-            ruler: hex(0x2e2e2e),
-            ruler_tick: hex(0x9a9a9a),
-            tab_inactive: hex(0x262626),
-            button: hex(0x404040),
-            radius: 1,
-            border: hex(0x1e1e1e),
-            field_border: hex(0x5a5a5a),
-            well: hex(0x1b1b1b),
-            well_rim: hex(0x3a3a3a),
-            ruler_text: hex(0xd8d8d8),
-            section_divider: hex(0x282828),
-            tab_strip: hex(0x282828),
-            smart_guide: hex(0x00c853),
-            measure_bg: Color32::from_rgba_unmultiplied(70, 70, 70, 230),
-            measure_text: Color32::WHITE,
-            readout_bg: hex(0xa8a8a8),
-            readout_text: hex(0x1e1e1e),
-            live_corner: hex(0xffe500),
-            caption_close: hex(0xc42b1c),
+            app_bar: hex(0x141923),
+            panel: hex(0x141923),
+            panel_darker: hex(0x0e1118),
+            input: hex(0x121620),
+            input_border: hex(0x293245),
+            divider: hex(0x202838),
+            text: hex(0xf1f0e8),
+            text_strong: hex(0xffffff),
+            text_dim: hex(0xa8b0c2),
+            text_disabled: hex(0x7c869b),
+            icon: hex(0xd5dbe8),
+            hover: hex(0x232b3b),
+            tool_active: hex(0x451426),
+            accent: hex(0xbe123c),
+            accent_strong: hex(0xe11d48),
+            row_selected: hex(0x451426),
+            pasteboard: hex(0x0b0e14),
+            ruler: hex(0x121620),
+            ruler_tick: hex(0x7c869b),
+            tab_inactive: hex(0x0e1118),
+            button: hex(0x1b2230),
+            radius: 3,
+            border: hex(0x293245),
+            field_border: hex(0x293245),
+            well: hex(0x121620),
+            well_rim: hex(0x293245),
+            ruler_text: hex(0xa8b0c2),
+            section_divider: hex(0x202838),
+            tab_strip: hex(0x0e1118),
+            smart_guide: hex(0x2dd4bf),
+            measure_bg: Color32::from_rgba_unmultiplied(20, 25, 35, 235),
+            measure_text: hex(0xf1f0e8),
+            readout_bg: hex(0x1b2230),
+            readout_text: hex(0xf1f0e8),
+            live_corner: hex(0xf59e0b),
+            caption_close: hex(0xbe123c),
             caption_close_text: Color32::WHITE,
         };
         match b {
@@ -204,32 +205,34 @@ impl Tokens {
             },
             Brightness::Light => Tokens {
                 dark: false,
-                app_bar: hex(0xe4e4e4),
-                panel: hex(0xf0f0f0),
-                panel_darker: hex(0xe2e2e2),
+                app_bar: hex(0xf8f9fb),
+                panel: hex(0xffffff),
+                panel_darker: hex(0xf3f4f8),
                 input: hex(0xffffff),
-                input_border: hex(0xb4b4b4),
-                divider: hex(0xd0d0d0),
-                text: hex(0x1e1e1e),
-                text_strong: hex(0x000000),
-                text_dim: hex(0x555555),
-                text_disabled: hex(0x9a9a9a),
-                icon: hex(0x2c2c2c),
-                hover: hex(0xdddddd),
-                tool_active: hex(0xcfcfcf),
-                row_selected: hex(0xc4dbf7),
-                pasteboard: hex(0xd4d4d4),
-                ruler: hex(0xf2f2f2),
-                ruler_tick: hex(0x4a4a4a),
-                tab_inactive: hex(0xdcdcdc),
-                button: hex(0xf0f0f0),
-                border: hex(0xc4c4c4),
-                field_border: hex(0xa8a8a8),
-                well: hex(0xcfcfcf),
-                well_rim: hex(0xbdbdbd),
-                ruler_text: hex(0x1e1e1e),
-                section_divider: hex(0xd0d0d0),
-                tab_strip: hex(0xe2e2e2),
+                input_border: hex(0xd5d9e2),
+                divider: hex(0xe4e7ee),
+                text: hex(0x111318),
+                text_strong: hex(0x111318),
+                text_dim: hex(0x4e5668),
+                text_disabled: hex(0x6b7487),
+                icon: hex(0x2c3444),
+                hover: hex(0xf0f2f6),
+                tool_active: hex(0xfce7ee),
+                accent: hex(0x9f1239),
+                accent_strong: hex(0xbe123c),
+                row_selected: hex(0xfce7ee),
+                pasteboard: hex(0xeceef2),
+                ruler: hex(0xf8f9fb),
+                ruler_tick: hex(0x6b7487),
+                tab_inactive: hex(0xe6e8ee),
+                button: hex(0xffffff),
+                border: hex(0xd5d9e2),
+                field_border: hex(0xd5d9e2),
+                well: hex(0xf3f4f8),
+                well_rim: hex(0xd5d9e2),
+                ruler_text: hex(0x4e5668),
+                section_divider: hex(0xe4e7ee),
+                tab_strip: hex(0xf3f4f8),
                 ..dark
             },
             Brightness::HighContrast => Tokens {
@@ -296,8 +299,8 @@ fn note_framework_faces(ctx: &egui::Context) {
     use craft_ui_widgets::fonts::{Family, FontRef, I18nScripts, SEMIBOLD, SystemFonts, UiFonts};
     let scripts = I18nScripts;
     UiFonts::new(&scripts)
-        .app_face("ui", FontData::from_static(include_bytes!("../../../assets/fonts/SourceSans3-Regular.ttf")), &[FontRef::proportional()])
-        .app_face("ui-semibold", FontData::from_static(include_bytes!("../../../assets/fonts/SourceSans3-Semibold.ttf")), &[FontRef::named(SEMIBOLD)])
+        .app_face("ui", FontData::from_static(include_bytes!("../../../assets/mizar/fonts/PlusJakartaSans-Regular.ttf")), &[FontRef::proportional()])
+        .app_face("ui-semibold", FontData::from_static(include_bytes!("../../../assets/mizar/fonts/PlusJakartaSans-SemiBold.ttf")), &[FontRef::named(SEMIBOLD)])
         .app_face("mono", FontData::from_static(include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf")), &[FontRef::monospace()])
         .family(Family::named(SEMIBOLD).weight(600))
         .system_fonts(SystemFonts::Off)
@@ -452,8 +455,8 @@ fn shared_system_font(script: &'static str, family: &str, face: &designcraft_fon
     font
 }
 
-/// The UI face every family starts with (Source Sans 3; the semibold shares its line metrics).
-const UI_FONT: &[u8] = include_bytes!("../../../assets/fonts/SourceSans3-Regular.ttf");
+/// The UI face every family starts with (Plus Jakarta Sans; Antares ecosystem interface face).
+const UI_FONT: &[u8] = include_bytes!("../../../assets/mizar/fonts/PlusJakartaSans-Regular.ttf");
 
 /// The tweak that puts a fallback face's baseline on the UI face's. egui centres a fallback's
 /// line height in the primary's instead (`pos.y = ascent + (line height − its line height) / 2`),
@@ -534,8 +537,8 @@ pub(crate) fn font_definitions(craft: &'static [designcraft_fonts::CraftFont], l
     // the requested face and the script faces (☰, ⚠, 📋) is not tofu. Captured before the
     // interface face is added.
     let last_resort: Vec<String> = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
-    add(&mut fonts, "ui", include_bytes!("../../../assets/fonts/SourceSans3-Regular.ttf"));
-    add(&mut fonts, "ui-semibold", include_bytes!("../../../assets/fonts/SourceSans3-Semibold.ttf"));
+    add(&mut fonts, "ui", include_bytes!("../../../assets/mizar/fonts/PlusJakartaSans-Regular.ttf"));
+    add(&mut fonts, "ui-semibold", include_bytes!("../../../assets/mizar/fonts/PlusJakartaSans-SemiBold.ttf"));
     add(&mut fonts, "mono", include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf"));
     fonts.families.entry(FontFamily::Proportional).or_default().insert(0, "ui".into());
     fonts.families.entry(FontFamily::Monospace).or_default().insert(0, "mono".into());

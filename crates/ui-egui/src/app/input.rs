@@ -29,7 +29,16 @@ impl DesignApp {
         let brightness = self.ui.brightness;
         let dark = !matches!(brightness, crate::theme::Brightness::Light | crate::theme::Brightness::MediumLight);
         let contrast = if brightness == crate::theme::Brightness::HighContrast { ContrastChoice::High } else { ContrastChoice::Standard };
+        static MIZAR_THEME: std::sync::OnceLock<Option<std::sync::Arc<craft_theme::ThemeDef>>> = std::sync::OnceLock::new();
+        let mizar_theme = MIZAR_THEME.get_or_init(|| {
+            craft_theme::format::parse(include_bytes!("../mizar_wine_theme.json"))
+                .ok()
+                .map(|file| std::sync::Arc::new(file.theme))
+        });
         let mut root = RootEnv::new().direction(direction).mode(if dark { ModeChoice::Dark } else { ModeChoice::Light });
+        if let Some(theme_def) = mizar_theme {
+            root = root.library_theme(std::sync::Arc::clone(theme_def));
+        }
         root.contrast = contrast;
         // The framework sets egui's zoom from this each frame: it has to be the app's UI Size, which `ui_setup` sets too.
         root.scale = craft_ui_widgets::runtime::env::Scale::new(self.ui.ui_scale.clamp(0.5, 3.0));
@@ -321,4 +330,17 @@ fn screen_to_window(at: egui::Pos2, zoom: f32, inner: egui::Rect) -> Option<egui
     let at = if zoom.is_finite() && zoom > 0.0 { at / zoom } else { at };
     let local = at - inner.min.to_vec2();
     (local.x.is_finite() && local.y.is_finite()).then_some(local)
+}
+
+#[cfg(test)]
+mod mizar_theme_tests {
+    #[test]
+    fn mizar_wine_theme_parses_cleanly() {
+        let parsed = craft_theme::format::parse(include_bytes!("../mizar_wine_theme.json"));
+        assert!(parsed.is_ok(), "mizar_wine_theme.json failed to parse: {:?}", parsed.err());
+        if let Ok(file) = parsed {
+            assert_eq!(file.theme.id.as_str(), "mizar.wine");
+            assert_eq!(file.theme.name, "Mizar Wine");
+        }
+    }
 }

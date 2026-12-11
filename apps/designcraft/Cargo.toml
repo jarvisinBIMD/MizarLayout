@@ -1,11 +1,16 @@
 [package]
 name = "designcraft"
+description = "MIZAR LAYOUT — ANTARES page layout studio"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish = false
-default-run = "designcraft"
+default-run = "mizar"
+
+[[bin]]
+name = "mizar"
+path = "src/main.rs"
 
 [lints]
 workspace = true

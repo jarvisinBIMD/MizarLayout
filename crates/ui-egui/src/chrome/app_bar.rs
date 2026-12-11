@@ -329,8 +329,8 @@ mod framework {
         let lang = app.ui.language.clone();
         let tr = |s: &str| crate::i18n::tr(&lang, s).to_string();
         let title = match app.session.active() {
-            Some(d) => (format!("DesignCraft — {}", crate::rtl::isolate(&d.title())), d.is_dirty()),
-            None => ("DesignCraft".to_string(), false),
+            Some(d) => (format!("MIZAR LAYOUT — {}", crate::rtl::isolate(&d.title())), d.is_dirty()),
+            None => ("MIZAR LAYOUT".to_string(), false),
         };
         let title = if title.1 { Title::unsaved(title.0) } else { Title::new(title.0) };
         let native_menu = app.native_menu;
@@ -360,10 +360,6 @@ mod framework {
                     }
                 },
                 |ui, _| {
-                    // Always one click away: the ArtCraft community Discord.
-                    if crate::about::discord_framework(ui, "Discord".to_owned(), "app_bar_discord") {
-                        asks.borrow_mut().push(Ask::Run("help.discord", json!({})));
-                    }
                     let share = {
                         let face = TabGlyph("share");
                         IconButton::new(IconSpec::glyph(&face)).id_salt("app_bar_share").label(tr("Share")).tooltip(tr("Share")).show(ui)
